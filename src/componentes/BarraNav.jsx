@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 // el componente recibe los botones por props {icono, nombre}
 // y una función alPulsar para avisar a App de qué botón se ha pulsado
-function BarraNav({ botones, alPulsar }) {
+function BarraNav({ botones = [], alPulsar = () => {} }) {
     // el useState de activo empieza en Inicio
     const [activo, setActivo] = useState('Inicio');
 

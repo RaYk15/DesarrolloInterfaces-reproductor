@@ -7,7 +7,7 @@ const textos = {
     indeterminado: 'indeterminate',
 };
 
-function Checkbox({ estadoInicial }) {
+function Checkbox({ estadoInicial = 'vacio'}) {
     // useRef para poder asignar indeterminate al checkbox
     const ref = useRef(null);
 

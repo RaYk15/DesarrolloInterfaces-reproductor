@@ -1,4 +1,4 @@
-function TarjetaImagen({ src, alt, clase, onClick }) {
+function TarjetaImagen({ src, alt = '', clase = '', onClick }) {
   return (
     <li className={clase} onClick={onClick}>
       <img src={src} alt={alt} />

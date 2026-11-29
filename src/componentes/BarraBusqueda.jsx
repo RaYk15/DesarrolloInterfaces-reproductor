@@ -1,5 +1,5 @@
 // recibe por props el nombre del artista que se está mostrando
-function BarraBusqueda({ artista }) {
+function BarraBusqueda({ artista = 'Buscar' }) {
     // html que genera el componente
     return (
         <input

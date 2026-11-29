@@ -12,7 +12,7 @@ function claseSegunPosicion(diferencia) {
   return `${distancia} ${lado}`;
 }
 
-function Carrusel({ imagenes }) {
+function Carrusel({ imagenes = [] }) {
   // empieza en la imagen del medio, tenga la lista las que tenga
   const [actual, setActual] = useState(Math.floor(imagenes.length / 2));
 

@@ -7,6 +7,7 @@ import Checkbox from './componentes/Checkbox';
 import BarraBusqueda from './componentes/BarraBusqueda';
 import Carrusel from './componentes/Carrusel';
 import BarraNav from './componentes/BarraNav';
+import FichaArtista from './componentes/FichaArtista';
 
 // importar las imágenes del carrusel
 import emojiAlien from './assets/alien-emoji.png';
@@ -20,9 +21,8 @@ import iconoInicio from './assets/home-svgrepo-com.svg';
 import iconoVentanas from './assets/rectangle-svgrepo-com.svg';
 import iconoMenu from './assets/menu-svgrepo-com.svg';
 
-// importar las fotos de los artistas
-import alejandroSanz from './assets/alejandro-sanz.png';
-import davidBisbal from './assets/david-bisbal.png';
+// importar artistas
+import { artistas } from './datos/artistas';
 
 // estados iniciales de cada columna de checkboxes
 const opciones = ['vacio', 'marcado', 'indeterminado'];
@@ -43,12 +43,6 @@ const botonesNav = [
   { icono: iconoMenu, nombre: 'Menú' },
 ];
 
-// lista de artistas con sus respectivos datos
-const artistas = {
-  sanz: { nombre: 'Alejandro Sanz', foto: alejandroSanz, album: 'Más', informacion: 'Alejandro Sánchez Pizarro, conocido artísticamente como Alejandro Sanz, es un cantautor y compositor español.\nHa vendido más de 25 millones de discos en todo el mundo y ha ganado 24 Grammys Latinos y 4 Grammys estadounidenses.\nAlejandro Sanz. (2026, 29 de noviembre). En Wikipedia.'},
-  bisbal: { nombre: 'David Bisbal', foto: davidBisbal, album: 'Corazón Latino', informacion: 'David Bisbal Ferre, más conocido como David Bisbal, es un cantante y compositor español de música pop.\nEn la década de los 2000, adquirió fama como artista al participar en la primera edición de Operación Triunfo.\nDavid Bisbal. (2026, 29 de noviembre). En Wikipedia.' },
-};
-
 // función principal de la aplicación
 function App() {
   // el artista que se muestra empieza siendo Alejandro Sanz
@@ -63,21 +57,7 @@ function App() {
   return (
     <div className="app">
       <main>
-        {/* cabecera: artista, álbum y barra de progreso */}
-        <header className="cabecera">
-          <h1>{artista.nombre}</h1>
-          <h2>- {artista.album} -</h2>
-          <progress value="30" max="100"></progress>
-        </header>
-
-        {/* imagen a la izquierda, texto a la derecha */}
-        <section className="presentacion">
-          <img src={artista.foto} alt={artista.nombre} />
-
-          <div className="texto">
-            <p>{artista.informacion}</p>
-          </div>
-        </section>
+        <FichaArtista {...artista} />
 
         {/* reproductor de audio */}
         <Reproduccion />
