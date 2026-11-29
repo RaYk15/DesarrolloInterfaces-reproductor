@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './App.css';
 
 // importar los componentes
@@ -42,26 +43,39 @@ const botonesNav = [
   { icono: iconoMenu, nombre: 'Menú' },
 ];
 
+// lista de artistas con sus respectivos datos
+const artistas = {
+  sanz: { nombre: 'Alejandro Sanz', foto: alejandroSanz, album: 'Más', informacion: 'Alejandro Sánchez Pizarro, conocido artísticamente como Alejandro Sanz, es un cantautor y compositor español.\nHa vendido más de 25 millones de discos en todo el mundo y ha ganado 24 Grammys Latinos y 4 Grammys estadounidenses.\nAlejandro Sanz. (2026, 29 de noviembre). En Wikipedia.'},
+  bisbal: { nombre: 'David Bisbal', foto: davidBisbal, album: 'Corazón Latino', informacion: 'David Bisbal Ferre, más conocido como David Bisbal, es un cantante y compositor español de música pop.\nEn la década de los 2000, adquirió fama como artista al participar en la primera edición de Operación Triunfo.\nDavid Bisbal. (2026, 29 de noviembre). En Wikipedia.' },
+};
+
 // función principal de la aplicación
 function App() {
+  // el artista que se muestra empieza siendo Alejandro Sanz
+  const [artista, setArtista] = useState(artistas.sanz);
+
+  // el botón del centro de la barra de navegación cambia a Bisbal, el de la casa vuelve a Alejandro Sanz
+  function cambiarSeccion(nombre) {
+    if (nombre === 'Ventanas') setArtista(artistas.bisbal);
+    if (nombre === 'Inicio') setArtista(artistas.sanz);
+  }
+
   return (
     <div className="app">
       <main>
         {/* cabecera: artista, álbum y barra de progreso */}
         <header className="cabecera">
-          <h1>Alejandro Sanz</h1>
-          <h2>- Más -</h2>
+          <h1>{artista.nombre}</h1>
+          <h2>- {artista.album} -</h2>
           <progress value="30" max="100"></progress>
         </header>
 
         {/* imagen a la izquierda, texto a la derecha */}
         <section className="presentacion">
-          <img src={alejandroSanz} alt="Alejandro Sanz" />
+          <img src={artista.foto} alt={artista.nombre} />
 
           <div className="texto">
-            <p>Alejandro Sánchez Pizarro, conocido artísticamente como Alejandro Sanz, es un cantautor y compositor español.</p>
-            <p>Ha vendido más de 25 millones de discos en todo el mundo y ha ganado 24 Grammys Latinos y 4 Grammys estadounidenses.</p>
-            <p>Alejandro Sanz. (2026, 29 de noviembre). En Wikipedia.</p>
+            <p>{artista.informacion}</p>
           </div>
         </section>
 
@@ -80,7 +94,7 @@ function App() {
         </fieldset>
 
         {/* buscador */}
-        <BarraBusqueda />
+        <BarraBusqueda artista={artista.nombre} />
 
         {/* carrusel de imágenes */}
         <Carrusel imagenes={imagenesCarrusel} />
@@ -88,7 +102,7 @@ function App() {
       </main>
 
       {/* barra de navegación inferior */}
-      <BarraNav botones={botonesNav} />
+      <BarraNav botones={botonesNav} alPulsar={cambiarSeccion} />
 
     </div>
   );

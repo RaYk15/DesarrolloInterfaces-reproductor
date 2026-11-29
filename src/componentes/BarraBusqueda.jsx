@@ -1,10 +1,11 @@
-function BarraBusqueda() {
+// recibe por props el nombre del artista que se está mostrando
+function BarraBusqueda({ artista }) {
     // html que genera el componente
     return (
         <input
             className="barra-busqueda"
             type="search"
-            placeholder="🔍 Alejandro Sanz"
+            placeholder={`🔍 ${artista}`}
         />
     );
 }
