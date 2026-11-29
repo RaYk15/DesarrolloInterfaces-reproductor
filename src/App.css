@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+/* La página ocupa como mucho el ancho de un móvil */
+.app {
+  max-width: 400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #999;
+}
+
+/* ---------- Contenido principal ---------- */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  text-align: center;
+}
+
+.cabecera h1 {
+  margin: 0;
+}
+
+.cabecera h2 {
+  margin: 0 0 8px;
+  font-weight: normal;
+}
+
+.cabecera progress {
+  width: 100%;
+}
+
+/* ---------- Vídeo + texto (dos columnas) ---------- */
+.presentacion {
+  display: flex;
+  gap: 12px;
+}
+
+.presentacion video {
+  width: 50%;
+  align-self: flex-start;
+}
+
+.presentacion .texto {
+  width: 50%;
+  font-size: 13px;
+}
+
+.presentacion .texto p {
+  margin: 0 0 8px;
+}
+
+/* ---------- Reproductor de audio ---------- */
+.reproductor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #999;
+}
+
+.reproductor .progreso-cancion {
+  width: 60px;
+}
+
+.reproductor .volumen {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.reproductor .volumen input {
+  width: 60px;
+}
+
+/* ---------- Checkboxes (dos columnas) ---------- */
+.opciones {
+  display: flex;
+  justify-content: space-around;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.opciones .columna {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- Buscador ---------- */
+.buscador input {
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* ---------- Carrusel tipo "coverflow" ---------- */
+.carrusel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 400px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.carrusel li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #999;
+  background: white;
+}
+
+/* Tamaños de las tarjetas: más grandes cuanto más cerca del centro */
+.carrusel .lejos {
+  width: 30px;
+  height: 70px;
+  font-size: 16px;
+}
+
+.carrusel .cerca {
+  width: 45px;
+  height: 85px;
+  font-size: 28px;
+}
+
+.carrusel .centro {
+  width: 90px;
+  height: 100px;
+  font-size: 56px;
+  z-index: 1;
+}
+
+/* Las laterales giran hacia dentro */
+.carrusel .izq {
+  transform: rotateY(45deg);
+}
+
+.carrusel .dch {
+  transform: rotateY(-45deg);
+}
+
+/* ---------- Barra de navegación inferior ---------- */
+.navegacion {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  border-top: 1px solid #999;
+}
+
+.navegacion button {
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
