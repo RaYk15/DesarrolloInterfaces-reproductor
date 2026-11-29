@@ -1,86 +1,97 @@
-import './App.css'
+import './App.css';
 
+// importar los componentes
+import Reproduccion from './componentes/Reproduccion';
+import Checkbox from './componentes/Checkbox';
+import BarraBusqueda from './componentes/BarraBusqueda';
+import Carrusel from './componentes/Carrusel';
+import BarraNav from './componentes/BarraNav';
+
+// importar las imágenes del carrusel
+import emojiAlien from './assets/alien-emoji.png';
+import emoijCowboy from './assets/cowboy-emoji.png';
+import emojiLaughing from './assets/laughing-emoji.png';
+import emojiScared from './assets/scared-emoji.png';
+import emojiHug from './assets/hugging-emoji.png';
+
+// importar iconos para la barra de navegación
+import iconoInicio from './assets/home-svgrepo-com.svg';
+import iconoVentanas from './assets/rectangle-svgrepo-com.svg';
+import iconoMenu from './assets/menu-svgrepo-com.svg';
+
+// importar las fotos de los artistas
+import alejandroSanz from './assets/alejandro-sanz.png';
+import davidBisbal from './assets/david-bisbal.png';
+
+// estados iniciales de cada columna de checkboxes
+const opciones = ['vacio', 'marcado', 'indeterminado'];
+
+// lista de imágenes para el carrusel
+const imagenesCarrusel = [
+  { src: emojiAlien, alt: 'Emoji Alien' },
+  { src: emoijCowboy, alt: 'Emoji Cowboy' },
+  { src: emojiLaughing, alt: 'Emoji Riéndose' },
+  { src: emojiScared, alt: 'Emoji Asustado' },
+  { src: emojiHug, alt: 'Emoji Abrazo' },
+];
+
+// lista de botones para la barra de navegación
+const botonesNav = [
+  { icono: iconoInicio, nombre: 'Inicio' },
+  { icono: iconoVentanas, nombre: 'Ventanas' },
+  { icono: iconoMenu, nombre: 'Menú' },
+];
+
+// función principal de la aplicación
 function App() {
   return (
-    <html lang="es">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Alejandro Sanz - Más</title>
-    </head>
-    <body>
-      <div class="app">
-        <main>
+    <div className="app">
+      <main>
+        {/* cabecera: artista, álbum y barra de progreso */}
+        <header className="cabecera">
+          <h1>Alejandro Sanz</h1>
+          <h2>- Más -</h2>
+          <progress value="30" max="100"></progress>
+        </header>
 
-          <header class="cabecera">
-            <h1>Alejandro Sanz</h1>
-            <h2>- Más -</h2>
-            <progress value="30" max="100"></progress>
-          </header>
+        {/* vídeo a la izquierda, texto a la derecha */}
+        <section className="presentacion">
+          <img src={alejandroSanz} />
 
-          <section class="presentacion">
-            <video controls poster="https://placehold.co/300x300?text=Foto">
-              <source src="video.mp4" type="video/mp4" />
-              Tu navegador no soporta vídeo.
-            </video>
+          <div className="texto">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+          </div>
+        </section>
 
-            <div class="texto">
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
-              <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
-              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+        {/* reproductor de audio */}
+        <Reproduccion />
+
+        {/* checkboxes: dos columnas iguales */}
+        <fieldset className="opciones">
+          {[1, 2].map((columna) => (
+            <div className="columna" key={columna}>
+              {opciones.map((o) => (
+                <Checkbox key={o} estadoInicial={o} />
+              ))}
             </div>
-          </section>
+          ))}
+        </fieldset>
 
-          <section class="reproductor">
-            <input type="range" class="progreso-cancion" min="0" max="100" value="40" aria-label="Progreso de la canción" />
-            <button aria-label="Anterior">⏪</button>
-            <button aria-label="Reproducir">▶️</button>
-            <button aria-label="Siguiente">⏩</button>
-            <label class="volumen">
-              🔊
-              <input type="range" min="0" max="100" value="50" aria-label="Volumen" />
-            </label>
-          </section>
+        {/* buscador */}
+        <BarraBusqueda />
 
-          <fieldset class="opciones">
-            <div class="columna">
-              <label><input type="checkbox" /> not selected</label>
-              <label><input type="checkbox" checked /> selected</label>
-              <label><input type="checkbox" class="indeterminado" /> indeterminate</label>
-            </div>
-            <div class="columna">
-              <label><input type="checkbox" /> not selected</label>
-              <label><input type="checkbox" checked /> selected</label>
-              <label><input type="checkbox" class="indeterminado" /> indeterminate</label>
-            </div>
-          </fieldset>
+        {/* carrusel de imágenes */}
+        <Carrusel imagenes={imagenesCarrusel} />
 
-          <form class="buscador" role="search">
-            <input type="search" placeholder="🔍 Alejandro Sanz" />
-          </form>
+      </main>
 
-          <ul class="carrusel">
-            <li class="lejos izq">🤗</li>
-            <li class="lejos izq">😱</li>
-            <li class="cerca izq">😆</li>
-            <li class="centro">🤠</li>
-            <li class="cerca dch">😈</li>
-            <li class="lejos dch">🥸</li>
-            <li class="lejos dch">😵</li>
-          </ul>
+      {/* barra de navegación inferior */}
+      <BarraNav botones={botonesNav} />
 
-        </main>
-
-        <nav class="navegacion">
-          <button aria-label="Inicio">🏠</button>
-          <button aria-label="Ventanas">⬜</button>
-          <button aria-label="Menú">☰</button>
-        </nav>
-
-      </div>
-    </body>
-    </html>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
