@@ -1,5 +1,5 @@
 import { useState } from "react";
-import TarjetaEmoji from "./TarjetaImagen";
+import TarjetaImagen from "./TarjetaImagen";
 
 // según lo lejos que esté una tarjeta del centro, le toca una clase u otra
 function claseSegunPosicion(diferencia) {
@@ -27,7 +27,7 @@ function Carrusel({ imagenes }) {
             key={imagen.src}
             src={imagen.src}
             alt={imagen.alt}
-            className={claseSegunPosicion(diferencia)}
+            clase={claseSegunPosicion(diferencia)}
             onClick={() => setActual(i)}
           />
         );

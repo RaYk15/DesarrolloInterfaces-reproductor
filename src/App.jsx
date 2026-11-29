@@ -54,14 +54,14 @@ function App() {
           <progress value="30" max="100"></progress>
         </header>
 
-        {/* vídeo a la izquierda, texto a la derecha */}
+        {/* imagen a la izquierda, texto a la derecha */}
         <section className="presentacion">
-          <img src={alejandroSanz} />
+          <img src={alejandroSanz} alt="Alejandro Sanz" />
 
           <div className="texto">
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
-            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
-            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+            <p>Alejandro Sánchez Pizarro, conocido artísticamente como Alejandro Sanz, es un cantautor y compositor español.</p>
+            <p>Ha vendido más de 25 millones de discos en todo el mundo y ha ganado 24 Grammys Latinos y 4 Grammys estadounidenses.</p>
+            <p>Alejandro Sanz. (2026, 29 de noviembre). En Wikipedia.</p>
           </div>
         </section>
 

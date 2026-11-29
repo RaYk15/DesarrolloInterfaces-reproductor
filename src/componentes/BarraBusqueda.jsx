@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 function BarraBusqueda() {
     // html que genera el componente
     return (
